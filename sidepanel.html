@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBM IG UNFOLLOWER</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <h1>OBM IG UNFOLLOWER</h1>
+        <span class="badge">v1</span>
+      </div>
+      <p class="muted">Gelişmiş tarama + yarı otomatik takibi bırakma. Veri yerelde tutulur.</p>
+      <div class="quick-links">
+        <a href="https://www.instagram.com/orhanbektas5516/" target="_blank" rel="noopener noreferrer">Instagram Profil</a>
+        <a href="https://www.r10.net/profil/107948-orhanbektas.html" target="_blank" rel="noopener noreferrer">R10 Profil</a>
+        <a href="https://github.com/orhanbektas" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://orhanbektas.com.tr" target="_blank" rel="noopener noreferrer">Web Sitesi</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Tarama Motoru</h2>
+      <div class="actions">
+        <button id="scanFollowersBtn">Takipçileri Tara</button>
+        <button id="scanFollowingBtn">Takip Ettiklerini Tara</button>
+      </div>
+      <div class="actions">
+        <button id="analyzeBtn" class="secondary">Analizi Yenile</button>
+        <button id="resetBtn" class="ghost">Veriyi Sıfırla</button>
+      </div>
+      <p id="status" class="status">Instagram profil sekmen açıkken tarama başlat.</p>
+      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+      <p id="progressText" class="muted small">Hazır</p>
+      <div id="scanMeta" class="muted small">Kalite metriği henüz yok.</div>
+    </section>
+
+    <section class="card">
+      <h2>Özet</h2>
+      <div class="stats" id="stats">
+        <div><span>Takipçiler</span><strong id="followersCount">0</strong></div>
+        <div><span>Takip Edilen</span><strong id="followingCount">0</strong></div>
+        <div><span>Beni Takip Etmeyenler</span><strong id="notFollowingBackCount">0</strong></div>
+        <div><span>Benim Takip Etmediklerim</span><strong id="fansCount">0</strong></div>
+        <div><span>Karşılıklı Takip</span><strong id="mutualCount">0</strong></div>
+        <div><span>Yoksay Listesi</span><strong id="ignoreCount">0</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Filtre ve Dışa Aktarım</h2>
+      <div class="filters">
+        <input id="searchInput" type="text" placeholder="Kullanıcı ara..." />
+        <select id="resultTypeSelect">
+          <option value="notFollowingBack">Beni takip etmeyenler</option>
+          <option value="fans">Benim takip etmediklerim</option>
+          <option value="mutual">Karşılıklı takip</option>
+          <option value="followers">Tüm takipçiler</option>
+          <option value="following">Tüm takip edilenler</option>
+          <option value="ignored">Yoksay listesi</option>
+        </select>
+      </div>
+      <div class="actions compact">
+        <button id="exportCsvBtn" class="secondary">CSV Dışa Aktar</button>
+        <button id="copyBtn" class="secondary">Kopyala</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Yarı Otomatik Takibi Bırak</h2>
+      <p class="muted small">Sadece seçili analiz listesinden çalışır. Her çalıştırmada tekrar onay ister.</p>
+      <div class="actions">
+        <input id="unfollowBatchSize" type="number" min="1" max="50" value="10" />
+        <button id="startUnfollowBtn">Takibi Bırakmayı Başlat</button>
+      </div>
+      <div class="actions compact">
+        <button id="pauseUnfollowBtn" class="secondary">Duraklat</button>
+        <button id="resumeUnfollowBtn" class="secondary">Devam Et</button>
+      </div>
+      <div id="unfollowStatus" class="muted small">Takibi bırakma motoru hazır.</div>
+    </section>
+
+    <section class="card">
+      <h2>Sonuçlar</h2>
+      <div id="resultsMeta" class="muted small">Henüz analiz yapılmadı.</div>
+      <ul id="resultsList" class="results"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Tanılama Kayıtları</h2>
+      <div class="actions compact">
+        <button id="copyLogsBtn" class="secondary">Kayıtları Kopyala</button>
+        <button id="clearLogsBtn" class="ghost">Kayıtları Temizle</button>
+      </div>
+      <ul id="logsList" class="results"></ul>
+    </section>
+  </div>
+
+  <template id="resultItemTemplate">
+    <li class="result-item">
+      <div class="row-main">
+        <a class="user-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <button class="tiny-btn ignore-btn">İşlem</button>
+      </div>
+      <div class="row-sub muted small"></div>
+    </li>
+  </template>
+
+  <footer class="footer-note muted small">
+    Geliştiren: Orhan Bektaş · Instagram / R10 / GitHub / orhanbektas.com.tr
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

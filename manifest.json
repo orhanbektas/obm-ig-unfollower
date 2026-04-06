@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "OBM IG UNFOLLOWER",
+  "version": "1.0.0",
+  "description": "Instagram takipçi/takip edilen analizi ve yarı otomatik unfollow aracı.",
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": ["https://www.instagram.com/*", "https://instagram.com/*"],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "OBM IG UNFOLLOWER",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBM IG UNFOLLOWER</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --text: #edf3ff;
+      --muted: #a4b2cb;
+      --border: rgba(130, 152, 192, 0.35);
+      --primary: #6ea5ff;
+      --primary2: #8a6dff;
+    }
+
+    body {
+      font-family: Inter, 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 14px;
+      width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(500px 220px at 0% -10%, rgba(110, 165, 255, 0.25), transparent 60%),
+        linear-gradient(180deg, #090d16, var(--bg));
+    }
+
+    .card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(20, 25, 38, 0.8);
+      padding: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.28);
+    }
+
+    h1 {
+      font-size: 17px;
+      margin: 0 0 8px;
+      letter-spacing: .2px;
+    }
+
+    p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0 0 8px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 2px;
+    }
+
+    .links a {
+      color: #e8f0ff;
+      text-decoration: none;
+      font-size: 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: rgba(255,255,255,.04);
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      color: white;
+      background: linear-gradient(90deg, var(--primary), var(--primary2));
+    }
+
+    button.secondary {
+      background: rgba(54, 68, 96, 0.95);
+      border: 1px solid var(--border);
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #9ec7ff;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>OBM IG UNFOLLOWER</h1>
+    <p>Kontrol paneli yeni sekmede açılır. Instagram profil sekmeni açık tutarak taramayı başlat.</p>
+
+    <button id="openPanelBtn">Kontrol Panelini Aç</button>
+    <button id="openInstagramBtn" class="secondary">Instagram'ı Aç</button>
+
+    <div class="links">
+      <a href="https://www.instagram.com/orhanbektas5516/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.r10.net/profil/107948-orhanbektas.html" target="_blank" rel="noopener noreferrer">R10</a>
+      <a href="https://github.com/orhanbektas" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://orhanbektas.com.tr" target="_blank" rel="noopener noreferrer">Web Sitesi</a>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
